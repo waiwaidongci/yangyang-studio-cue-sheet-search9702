@@ -1,0 +1,173 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {"desk": "dialogue", "revision": 1, "allow": ["field", "commercial"]},
+    "expect": {"desk": "dialogue", "revision": 1}
+  },
+  {
+    "action": "grant-desk",
+    "data": {"desk": "mix", "revision": 1, "allow": ["field", "commercial"]},
+    "expect": {"desk": "mix", "revision": 1}
+  },
+  {
+    "action": "grant-desk",
+    "data": {"desk": "audition", "revision": 1, "allow": ["field"]},
+    "expect": {"desk": "audition", "revision": 1}
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "tram-lead",
+      "version": 1,
+      "caption": "Approved tram brake pass",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": 240,
+        "out": 300,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-brake"
+      }
+    },
+    "expect": {"version": 1, "enabled": true, "source": "tram-lead"}
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "tram-alt",
+      "version": 1,
+      "caption": "Provisional alternate take",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": 240,
+        "out": 300,
+        "track": "effects",
+        "take": "provisional",
+        "artist": "Noémie Park",
+        "asset": "tram-brake"
+      }
+    },
+    "expect": {"version": 1, "enabled": true, "source": "tram-alt"}
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "crowd-bed",
+      "version": 1,
+      "caption": "Commercial-only crowd bed",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "commercial",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": 240,
+        "out": 300,
+        "track": "atmosphere",
+        "take": "approved",
+        "artist": "Cobalt Street Room",
+        "asset": "crowd-bed"
+      }
+    },
+    "expect": {"version": 1, "enabled": true, "source": "crowd-bed"}
+  },
+  {
+    "action": "plan-audition",
+    "data": {
+      "audition": "sheet-7",
+      "desks": ["dialogue", "mix"],
+      "audition_desk": "audition",
+      "at": 600000,
+      "query": {"scene": "plaza-4", "fps": 24, "in": "00:00:10:00",
+                "out": "00:00:12:00", "track": "effects"}
+    },
+    "expect": {"shared_audiences": ["commercial", "field"], "candidate_count": 1}
+  },
+  {
+    "action": "confirm-audition",
+    "data": {"audition": "sheet-7", "desk": "dialogue", "asset": "tram-brake",
+             "track": "effects", "at": 600000},
+    "expect": {"source": "tram-lead", "version": 1, "confirmed_by": ["dialogue"],
+               "ready": false}
+  },
+  {
+    "action": "confirm-audition",
+    "data": {"audition": "sheet-7", "desk": "mix", "asset": "tram-brake",
+             "track": "effects", "at": 600000},
+    "expect": {"confirmed_by": ["dialogue", "mix"], "ready": true,
+               "handoff_state": "pending"}
+  },
+  {
+    "action": "read-audition",
+    "data": {"audition": "sheet-7", "at": 600000},
+    "expect": {"ready_count": 1, "pending_count": 1}
+  },
+  {
+    "action": "acknowledge-audition",
+    "data": {"audition": "sheet-7", "asset": "tram-brake", "track": "effects",
+             "at": 600000},
+    "expect": {"state": "acknowledged", "already": false}
+  },
+  {
+    "action": "grant-desk",
+    "data": {"desk": "mix", "revision": 2, "allow": ["field"], "active_at": 600000},
+    "expect": {"desk": "mix", "revision": 2}
+  },
+  {
+    "action": "read-audition-handoffs",
+    "data": {"audition": "sheet-7", "at": 600000},
+    "expect": {"masked_count": 0, "receipt_count": 1}
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "tram-lead",
+      "version": 2,
+      "caption": "Re-recorded tram pass",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": 240,
+        "out": 300,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-brake"
+      }
+    },
+    "expect": {"version": 2, "source": "tram-lead"}
+  },
+  {
+    "action": "reconcile-audition",
+    "data": {"audition": "sheet-7", "at": 600000},
+    "expect": {"candidate_count": 1, "pending_count": 0, "receipt_count": 1}
+  },
+  {
+    "action": "read-audition",
+    "data": {"audition": "sheet-7", "at": 600000},
+    "expect": {"ready_count": 0}
+  },
+  {
+    "action": "block-desk",
+    "data": {"desk": "audition", "revision": 1, "at": 600000,
+             "reason": "shift ended"},
+    "expect": {"blocked": true, "revision": 1}
+  },
+  {
+    "action": "read-audition",
+    "data": {"audition": "sheet-7", "at": 600000},
+    "error": 403
+  }
+]

@@ -1,6 +1,7 @@
 """Bind operations for the CLI and HTTP entry points."""
 
-from . import cue_editions, session_access, timecode_search, mix_reports, edit_handoffs
+from . import (audition, cue_editions, edit_handoffs, mix_reports,
+              session_access, timecode_search)
 
 
 def configure(db):
@@ -8,15 +9,42 @@ def configure(db):
     session_access.configure(db)
     mix_reports.configure(db)
     edit_handoffs.configure(db)
+    audition.configure(db)
+
+
+def publish_source(db, data):
+    # The re-record write and the shared-audition invalidation commit together,
+    # so a concurrent confirmation is ordered by the immediate transaction.
+    result = cue_editions.publish(db, data)
+    audition.after_source_change(db, result, data)
+    return result
+
+
+def withdraw_source(db, data):
+    result = cue_editions.withdraw(db, data)
+    audition.after_source_change(db, result, data)
+    return result
+
+
+def grant_desk(db, data):
+    result = session_access.grant(db, data)
+    audition.after_access_change(db, result["desk"], result["active_at"])
+    return result
+
+
+def block_desk(db, data):
+    result = session_access.freeze(db, data)
+    audition.after_access_change(db, result["desk"], data["at"])
+    return result
 
 
 ACTIONS = {
-    "publish-source": cue_editions.publish,
-    "withdraw-source": cue_editions.withdraw,
+    "publish-source": publish_source,
+    "withdraw-source": withdraw_source,
     "source-history": cue_editions.history,
-    "grant-desk": session_access.grant,
+    "grant-desk": grant_desk,
     "desk-access": session_access.inspect,
-    "block-desk": session_access.freeze,
+    "block-desk": block_desk,
     "desk-history": session_access.history,
     "desk-version-status": session_access.version_status,
     "preview-grant": session_access.preview_change,
@@ -34,6 +62,8 @@ ACTIONS = {
     "delivery-history": edit_handoffs.history,
     "reconcile-deliveries": edit_handoffs.reconcile,
 }
+ACTIONS.update(audition.ACTIONS)
 
 # Permission checks and publication invalidation always use live state.
 REPLAY_ACTIONS = {"publish-source", "withdraw-source", "grant-desk", "block-desk"}
+REPLAY_ACTIONS |= audition.REPLAY_ACTIONS
