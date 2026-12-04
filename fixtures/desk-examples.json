@@ -1,0 +1,102 @@
+{
+  "desk": {
+    "desk": "operator",
+    "revision": 1,
+    "allow": [
+      "field",
+      "commercial"
+    ],
+    "deny": [
+      "commercial"
+    ]
+  },
+  "query": {
+    "scene": "plaza-4",
+    "fps": 24,
+    "in": "00:00:10:00",
+    "out": "00:00:12:00",
+    "track": "effects"
+  },
+  "source": {
+    "source": "record-1",
+    "version": 1,
+    "caption": "Take submitted by stage supervisor",
+    "effective": 0,
+    "expires": 750000,
+    "audience": "field",
+    "details": {
+      "scene": "plaza-4",
+      "fps": 30,
+      "in": 300,
+      "out": 360,
+      "track": "effects",
+      "take": "approved",
+      "artist": "Noémie Park",
+      "asset": "tram-brake-04"
+    }
+  },
+  "after": {
+    "status": "partial",
+    "approved_ticks": 0
+  },
+  "result": {
+    "status": "complete",
+    "segment_ticks": 2400,
+    "approved_ticks": 2400
+  },
+  "dirty": {
+    "fps": 29
+  },
+  "amend": {
+    "take": "rejected"
+  },
+  "sources": [
+    {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Take submitted by stage supervisor",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 30,
+        "in": 300,
+        "out": 360,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-04"
+      }
+    },
+    {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Alternative boom take",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 30,
+        "in": 300,
+        "out": 360,
+        "track": "effects",
+        "take": "provisional",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-04"
+      }
+    }
+  ],
+  "canary_query": {
+    "in": "00:00:12:00",
+    "out": "00:00:13:00"
+  },
+  "canary_result": {
+    "status": "empty",
+    "cue_list": []
+  },
+  "query_action": "find-overlapping-cues",
+  "answer_action": "build-mix-reference",
+  "channel": "stage-playback"
+}

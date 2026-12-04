@@ -1,0 +1,388 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "allow": [
+        "field",
+        "commercial"
+      ],
+      "deny": [
+        "commercial"
+      ]
+    },
+    "expect": {
+      "desk": "operator",
+      "revision": 1
+    }
+  },
+  {
+    "action": "desk-access",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "audiences": [
+        "field"
+      ]
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Take submitted by stage supervisor",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 30,
+        "in": 300,
+        "out": 360,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-04"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Alternative boom take",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 30,
+        "in": 300,
+        "out": 360,
+        "track": "effects",
+        "take": "provisional",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-04"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-2"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "malformed",
+      "version": 1,
+      "caption": "Take submitted by stage supervisor",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 29,
+        "in": 300,
+        "out": 360,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-04"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "find-overlapping-cues",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      }
+    },
+    "expect": {
+      "policy_revision": 1,
+      "source_generation": 2
+    }
+  },
+  {
+    "action": "build-mix-reference",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "answer": "first-shift"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "evidence_at": 600000
+    }
+  },
+  {
+    "action": "queue-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "stage-playback"
+    },
+    "expect": {
+      "state": "pending",
+      "channel": "stage-playback"
+    }
+  },
+  {
+    "action": "preview-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "stage-playback"
+    },
+    "expect": {
+      "status": "complete",
+      "answer_version": 1
+    }
+  },
+  {
+    "action": "explain-find-overlapping-cues",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:12:00",
+        "out": "00:00:13:00",
+        "track": "effects"
+      }
+    },
+    "expect": {
+      "decision": "empty"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 2,
+      "caption": "Take submitted by stage supervisor",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 30,
+        "in": 300,
+        "out": 360,
+        "track": "effects",
+        "take": "rejected",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-04"
+      }
+    },
+    "expect": {
+      "version": 2,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "explain-find-overlapping-cues",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      }
+    },
+    "expect": {
+      "decision": "partial"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "error": 410
+  },
+  {
+    "action": "reconcile-deliveries",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "eligible": [],
+      "invalidated": [
+        {
+          "delivery": "filing-004",
+          "reason": "answer_stale"
+        }
+      ]
+    }
+  },
+  {
+    "action": "cancel-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "stage-playback"
+    },
+    "expect": {
+      "state": "canceled"
+    }
+  },
+  {
+    "action": "build-mix-reference",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "answer-diff",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "changed": []
+    }
+  },
+  {
+    "action": "block-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "at": 600000,
+      "reason": "shift ended"
+    },
+    "expect": {
+      "blocked": true
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "error": 403
+  }
+]
